@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VS Code Timer</title>
+    <style>
+        :root {
+            --bg-dark: #1e1e1e;
+            --bg-sidebar: #252526;
+            --vs-red: #f44747;
+            --vs-white: #d4d4d4;
+            --vs-gray: #858585;
+            --accent-red: #d16969;
+        }
+
+        body {
+            background-color: #121212;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+
+        .editor-container {
+            width: 480px;
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+
+        .tabs-bar { background-color: var(--bg-sidebar); display: flex; }
+        .tab {
+            padding: 10px 20px;
+            background-color: var(--bg-dark);
+            color: var(--vs-white);
+            font-size: 13px;
+            border-right: 1px solid #121212;
+            border-top: 1px solid var(--vs-red);
+        }
+
+        .content-area { display: flex; padding: 20px 0; }
+        .line-numbers { padding: 0 15px; color: var(--vs-gray); text-align: right; font-size: 14px; line-height: 1.5; }
+        .display-container { flex-grow: 1; padding-left: 10px; }
+        
+        /* Cor do seu nome (estilo comentário JS) */
+        .comment { color: #6a9955; font-style: italic; font-size: 14px; margin-bottom: 5px; }
+        .label { color: #dcdcaa; margin-bottom: 10px; }
+        
+        .timer-display {
+            font-size: 4.5rem;
+            color: var(--vs-red);
+            font-weight: bold;
+            margin-bottom: 25px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .controls { display: flex; gap: 15px; }
+        .btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--accent-red);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            padding: 5px 10px;
+            transition: 0.2s;
+        }
+        .btn:hover { border: 1px solid var(--vs-red); background: rgba(244, 71, 71, 0.1); }
+
+        .status-bar {
+            background-color: var(--vs-red);
+            color: white;
+            padding: 4px 12px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="editor-container">
+        <div class="tabs-bar">
+            <div class="tab">timer.js</div>
+        </div>
+
+        <div class="content-area">
+            <div class="line-numbers">
+                1<br>2<br>3<br>4<br>5<br>6
+            </div>
+            <div class="display-container">
+                <div class="comment">// Author: RAFAEL</div>
+                <div class="label">let current_session = {</div>
+                
+                <div id="timer" class="timer-display">00:00:00</div>
+                
+                <div class="controls">
+                    <button id="startBtn" class="btn">start()</button>
+                    <button id="stopBtn" class="btn">stop()</button>
+                    <button id="resetBtn" class="btn">reset()</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div>UTF-8 | JavaScript</div>
+            <div>Dev: RAFAEL</div>
+        </div>
+    </div>
+
+    <script>
+        let timer;
+        let seconds = 0;
+        let isRunning = false;
+
+        const display = document.getElementById('timer');
+
+        function formatTime(s) {
+            const hrs = Math.floor(s / 3600).toString().padStart(2, '0');
+            const mins = Math.floor((s % 3600) / 60).toString().padStart(2, '0');
+            const secs = (s % 60).toString().padStart(2, '0');
+            return `${hrs}:${mins}:${secs}`;
+        }
+
+        document.getElementById('startBtn').onclick = () => {
+            if (isRunning) return;
+            isRunning = true;
+            timer = setInterval(() => {
+                seconds++;
+                display.textContent = formatTime(seconds);
+            }, 1000);
+        };
+
+        document.getElementById('stopBtn').onclick = () => {
+            clearInterval(timer);
+            isRunning = false;
+        };
+
+        document.getElementById('resetBtn').onclick = () => {
+            clearInterval(timer);
+            isRunning = false;
+            seconds = 0;
+            display.textContent = "00:00:00";
+        };
+    </script>
+</body>
+</html>
